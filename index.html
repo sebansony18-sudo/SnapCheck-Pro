@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapCheck - Photo Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">SNAP<span>CHECK</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#analyzer">Analyze</a>
+        <a href="#history">History</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Analyze Your Photography</h1>
+    <p>Discover the quality behind every photograph.</p>
+    <a href="#analyzer" class="main-btn">Start Analysis</a>
+</section>
+
+<main class="container" id="analyzer">
+
+    <h2>Photo Quality Analyzer</h2>
+    <p class="subtitle">Upload an image to check its quality.</p>
+
+    <div class="upload-box" id="dropArea">
+        <div class="upload-icon">📷</div>
+        <h3>Upload Your Photograph</h3>
+        <p>Choose a JPG, JPEG or PNG image</p>
+        <input type="file" id="imageInput"
+               accept="image/jpeg,image/png">
+        <label for="imageInput" class="upload-btn">
+            Choose Image
+        </label>
+        <p id="fileName"></p>
+    </div>
+
+    <div class="preview-area">
+        <img id="preview" alt="Uploaded photograph preview"
+             hidden>
+    </div>
+
+<section class="camera-info">
+    <h2>Camera Technical Information</h2>
+    <p>Camera settings extracted from image metadata.</p>
+
+    <div class="metrics">
+        <div class="metric">
+            <h3>Camera Model</h3>
+            <p id="cameraModel">Not available</p>
+        </div>
+
+        <div class="metric">
+            <h3>Shutter Speed</h3>
+            <p id="shutterSpeed">Not available</p>
+        </div>
+
+        <div class="metric">
+            <h3>ISO</h3>
+            <p id="iso">Not available</p>
+        </div>
+
+        <div class="metric">
+            <h3>Aperture</h3>
+            <p id="aperture">Not available</p>
+        </div>
+
+        <div class="metric">
+            <h3>Focal Length</h3>
+            <p id="focalLength">Not available</p>
+        </div>
+
+        <div class="metric">
+            <h3>Exposure Compensation</h3>
+            <p id="exposureComp">Not available</p>
+        </div>
+
+        <div class="metric">
+            <h3>Flash</h3>
+            <p id="flash">Not available</p>
+        </div>
+
+        <div class="metric">
+            <h3>Lens Model</h3>
+            <p id="lensModel">Not available</p>
+        </div>
+    </div>
+
+    <p id="metadataStatus"></p>
+</section>
+
+
+    <button id="analyzeBtn" disabled>
+        Analyze Photograph
+    </button>
+
+    <p id="status" role="status"></p>
+
+    <section class="results" id="results" hidden>
+        <h2>Analysis Results</h2>
+
+        <div class="score-card">
+            <p>Overall Photo Quality</p>
+            <div id="score">--/100</div>
+            <p id="qualityLabel">Not analyzed</p>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <h3>Sharpness</h3>
+                <p id="sharpness">--</p>
+            </div>
+
+            <div class="metric">
+                <h3>Brightness</h3>
+                <p id="brightness">--</p>
+            </div>
+
+            <div class="metric">
+                <h3>Blur Detection</h3>
+                <p id="blur">--</p>
+            </div>
+
+            <div class="metric">
+                <h3>Resolution</h3>
+                <p id="resolution">--</p>
+            </div>
+        </div>
+
+        <div class="suggestions">
+            <h3>Improvement Suggestions</h3>
+            <ul id="suggestionsList"></ul>
+        </div>
+    </section>
+
+    <section id="history" class="history">
+        <h2>Previous Analysis</h2>
+        <ul id="historyList"></ul>
+        <button id="clearHistory" class="clear-btn">
+            Clear History
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 SnapCheck | Smart Photo Quality Analyzer</p>
+    <p>Developed using HTML, CSS and JavaScript</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

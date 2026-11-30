@@ -414,3 +414,132 @@ async function readCameraMetadata(file) {
         document.getElementById(key).textContent = fields[key];
     });
 }
+
+// ======================================
+// SNAPCHECK PRO - WHATSAPP EXIF ANALYZER
+// ======================================
+
+const imageInput = document.getElementById("imageInput");
+const exifResults = document.getElementById("exifResults");
+
+if (imageInput && exifResults) {
+
+    imageInput.addEventListener("change", async function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            exifResults.textContent = "Please upload a valid image.";
+            return;
+        }
+
+        exifResults.textContent = "Analyzing image metadata...";
+
+        try {
+            // Read EXIF metadata
+            const exif = await exifr.parse(file);
+
+            if (!exif) {
+                exifResults.textContent =
+                    "No EXIF metadata found. WhatsApp may have removed it.";
+                return;
+            }
+
+            // Read camera information
+            const make = exif.Make || "Not available";
+            const model = exif.Model || "Not available";
+
+            // ISO can have different tag names
+            const iso =
+                exif.ISO ??
+                exif.PhotographicSensitivity ??
+                exif.ISOSpeedRatings ??
+                "Not available";
+
+            // Shutter speed
+            let shutter = "Not available";
+
+            if (exif.ExposureTime !== undefined) {
+                const exposure = exif.ExposureTime;
+
+                shutter = exposure < 1
+                    ? `1/${Math.round(1 / exposure)} sec`
+                    : `${exposure} sec`;
+
+            } else if (exif.ShutterSpeedValue !== undefined) {
+                const seconds = Math.pow(2, -exif.ShutterSpeedValue);
+
+                shutter = seconds < 1
+                    ? `1/${Math.round(1 / seconds)} sec`
+                    : `${seconds.toFixed(2)} sec`;
+            }
+
+            // Aperture
+            const aperture = exif.FNumber !== undefined
+                ? `f/${exif.FNumber}`
+                : "Not available";
+
+            // Focal length
+            const focalLength = exif.FocalLength !== undefined
+                ? `${exif.FocalLength} mm`
+                : "Not available";
+
+            // Capture date
+            const date =
+                exif.DateTimeOriginal ||
+                exif.CreateDate ||
+                "Not available";
+
+            // Additional information
+            const lens = exif.LensModel || "Not available";
+
+            const details = [
+                ["Camera Brand", make],
+                ["Camera Model", model],
+                ["ISO", iso],
+                ["Shutter Speed", shutter],
+                ["Aperture", aperture],
+                ["Focal Length", focalLength],
+                ["Lens Model", lens],
+                ["Date Captured", date]
+            ];
+
+            // Display the results safely
+            exifResults.replaceChildren();
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Image EXIF Details";
+            exifResults.appendChild(heading);
+
+            details.forEach(([label, value]) => {
+                const row = document.createElement("p");
+                const strong = document.createElement("strong");
+
+                strong.textContent = label + ": ";
+
+                row.appendChild(strong);
+                row.appendChild(
+                    document.createTextNode(String(value))
+                );
+
+                exifResults.appendChild(row);
+            });
+
+            const note = document.createElement("p");
+            note.textContent =
+                "EXIF information shown is the metadata available in this uploaded file.";
+
+            exifResults.appendChild(note);
+
+        } catch (error) {
+            console.error("EXIF Analysis Error:", error);
+
+            exifResults.textContent =
+                "Unable to read EXIF metadata from this image.";
+        }
+    });
+}
+
+

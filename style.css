@@ -284,3 +284,33 @@ footer {
     color: #38bdf8;
     font-size: 14px;
 }
+
+.exif-section {
+    background: #171a23;
+    color: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+}
+
+.exif-section input {
+    margin: 15px 0;
+    padding: 12px;
+    width: 100%;
+    background: #252a36;
+    color: white;
+    border-radius: 8px;
+}
+
+#exifResults {
+    margin-top: 20px;
+    padding: 15px;
+    background: #222735;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+#exifResults p {
+    padding: 8px 0;
+    border-bottom: 1px solid #383e4c;
+}
